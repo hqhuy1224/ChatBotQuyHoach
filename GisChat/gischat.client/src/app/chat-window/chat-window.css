@@ -1,0 +1,466 @@
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Khung chat chính */
+.chat-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Header */
+.chat-header {
+  height: 72px;
+  min-height: 72px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-avatar,
+.message-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.header-info h2 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  color: #111827;
+}
+
+.online-status {
+  font-size: 12px;
+  color: #16a34a;
+}
+
+.header-button {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+/* Khu vực tin nhắn */
+.chat-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  background: #f9fafb;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+
+  .chat-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-body::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+  }
+
+.date-divider {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+  .date-divider span {
+    font-size: 12px;
+    color: #9ca3af;
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+
+/* Dòng tin nhắn */
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.user-row {
+  justify-content: flex-end;
+}
+
+.message-content {
+  max-width: 78%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.message-bubble {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px 14px 14px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.user-bubble {
+  align-self: flex-end;
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  border-radius: 14px 4px 14px 14px;
+}
+
+.message-time {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.user-row .message-time {
+  text-align: right;
+}
+
+/* Định dạng Markdown */
+.message-bubble p {
+  margin: 0 0 8px;
+}
+
+  .message-bubble p:last-child {
+    margin-bottom: 0;
+  }
+
+.message-bubble ul,
+.message-bubble ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.message-bubble li {
+  margin-bottom: 5px;
+}
+
+.message-bubble strong {
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.user-bubble strong {
+  color: #ffffff;
+}
+
+.message-bubble h1,
+.message-bubble h2,
+.message-bubble h3 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 12px 0 8px;
+}
+
+  .message-bubble h1:first-child,
+  .message-bubble h2:first-child,
+  .message-bubble h3:first-child {
+    margin-top: 0;
+  }
+
+.message-bubble a {
+  color: #2563eb;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #93c5fd;
+  background: #eff6ff;
+  color: #4b5563;
+}
+
+.message-bubble code {
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+.message-bubble pre {
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #1e293b;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 10px 0;
+  white-space: pre;
+}
+
+  .message-bubble pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+.message-bubble table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.message-bubble th,
+.message-bubble td {
+  border: 1px solid #e5e7eb;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.message-bubble th {
+  background: #f3f4f6;
+  font-weight: 700;
+}
+
+/* Hiệu ứng đang trả lời */
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 15px;
+}
+
+  .typing span {
+    width: 7px;
+    height: 7px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: bounce 0.8s infinite alternate;
+  }
+
+    .typing span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+@keyframes bounce {
+  to {
+    transform: translateY(-5px);
+    opacity: 0.4;
+  }
+}
+
+/* Gợi ý câu hỏi */
+.suggestions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+  .suggestions button {
+    white-space: nowrap;
+    border: 1px solid #dbeafe;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+    .suggestions button:hover {
+      background: #dbeafe;
+    }
+
+/* Khu vực nhập tin nhắn */
+.chat-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 5px 8px 5px 14px;
+}
+
+  .input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px #dbeafe;
+  }
+
+  .input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+.send-button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+  .send-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+
+.footer-note {
+  margin: 9px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Responsive trên điện thoại */
+@media (max-width: 600px) {
+  .chat-body {
+    padding: 14px;
+  }
+
+  .message-content {
+    max-width: 88%;
+  }
+
+  .suggestions {
+    padding: 10px;
+  }
+
+  .chat-header {
+    padding: 0 14px;
+  }
+}
+
+
+/* Trạng thái bot đang xử lý */
+.pending-bubble {
+  min-width: 210px;
+  padding: 12px 15px;
+}
+
+.pending-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.pending-dot {
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+  animation: pendingPulse 1s infinite;
+}
+
+@keyframes pendingPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+.pending-bubble .typing {
+  padding: 10px 0 5px;
+}
+
+.pending-description {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+
+.header-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+  .header-button:hover {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  .header-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }

@@ -1,0 +1,83 @@
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.map-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-panel {
+  width: 380px;
+  flex-shrink: 0;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+
+/* Nút chatbot nổi */
+.chat-launcher {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: all 0.2s ease;
+}
+
+  .chat-launcher:hover {
+    background: #1d4ed8;
+    transform: scale(1.08);
+  }
+
+/* Cửa sổ chatbot */
+.chat-widget {
+  position: fixed;
+  right: 25px;
+  bottom: 100px;
+  width: 380px;
+  height: 600px;
+  max-height: calc(100vh - 125px);
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chat-widget {
+    right: 10px;
+    bottom: 85px;
+    width: calc(100vw - 20px);
+    height: calc(100vh - 110px);
+    max-height: none;
+  }
+
+  .chat-launcher {
+    right: 15px;
+    bottom: 15px;
+  }
+}

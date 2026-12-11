@@ -1,0 +1,27 @@
+<div class="app-container">
+  <app-navbar></app-navbar>
+
+  <div class="workspace">
+    <div class="map-panel">
+      <app-map></app-map>
+    </div>
+  </div>
+
+  <!-- Nút mở chatbot -->
+  <button class="chat-launcher"
+          (click)="toggleChat()"
+          [attr.aria-label]="showChat ? 'Đóng chatbot' : 'Mở chatbot'">
+    @if (showChat) {
+    <span>✕</span>
+    } @else {
+    <span>💬</span>
+    }
+  </button>
+
+  <!-- Cửa sổ chatbot -->
+  @if (showChat) {
+  <div class="chat-widget">
+    <app-chat-window></app-chat-window>
+  </div>
+  }
+</div>

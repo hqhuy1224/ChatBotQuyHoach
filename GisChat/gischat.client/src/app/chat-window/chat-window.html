@@ -1,0 +1,101 @@
+<div class="chat-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-info">
+      <div class="bot-avatar">AI</div>
+      <div>
+        <h2>Trợ lý quy hoạch tỉnh Hải Phòng</h2>
+        <span class="online-status">● Đang hoạt động</span>
+      </div>
+    </div>
+
+    <button class="header-button" title="Tùy chọn">⋮</button>
+
+    <button class="header-button"
+            title="Làm mới cuộc hội thoại"
+            aria-label="Làm mới cuộc hội thoại"
+            (click)="lamMoiHoiThoai()">
+      ↻
+    </button>
+  </div>
+
+  <!-- Khu vực tin nhắn -->
+  <div class="chat-body" #chatBody>
+    <div class="date-divider">
+      <span>Hôm nay</span>
+    </div>
+
+    @for (tin of danhSachTinNhan; track tin.id) {
+    <div class="message-row" [class.user-row]="tin.nguoiGui === 'user'">
+
+      @if (tin.nguoiGui === 'bot') {
+      <div class="message-avatar">AI</div>
+      }
+
+      <div class="message-content">
+        <div class="message-bubble"
+             [class.user-bubble]="tin.nguoiGui === 'user'"
+             [innerHTML]="tin.noiDungHtml">
+        </div>
+
+        <span class="message-time">{{ tin.thoiGian }}</span>
+      </div>
+
+    </div>
+    }
+
+    @if (dangTraLoi) {
+    <div class="message-row">
+      <div class="message-avatar">AI</div>
+
+      <div class="message-content">
+        <div class="message-bubble pending-bubble">
+          <div class="pending-title">
+            <span class="pending-dot"></span>
+            Trợ lý đang xử lý...
+          </div>
+
+          <div class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="pending-description">
+            Đang phân tích yêu cầu và tra cứu dữ liệu quy hoạch.
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- Gợi ý câu hỏi -->
+  <div class="suggestions">
+    <button (click)="chonGoiY('Xem thông tin theo tọa độ')">
+      Xem thông tin theo tọa độ
+    </button>
+    <button (click)="chonGoiY('Xem thông tin theo địa chỉ')">
+      Xem thông tin theo địa chỉ
+    </button>
+  </div>
+
+  <!-- Khu vực nhập tin nhắn -->
+  <div class="chat-footer">
+    <div class="input-wrapper">
+      <input type="text"
+             placeholder="Nhập câu hỏi của anh..."
+             [(ngModel)]="noiDungNhap"
+             (keydown.enter)="guiTinNhan()" />
+
+      <button class="send-button"
+              [disabled]="!noiDungNhap.trim() || dangTraLoi"
+              (click)="guiTinNhan()"
+              title="Gửi tin nhắn">
+        ➤
+      </button>
+    </div>
+
+    <p class="footer-note">Trợ lý AI có thể cung cấp thông tin chưa chính xác.</p>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="gischat.client/gischat.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="GisChat.Server/GisChat.Server.csproj" />
+</Solution>
