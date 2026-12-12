@@ -36,6 +36,12 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Anonymous chat users
+
+The client stores an anonymous chat user ID in browser localStorage under `gischat.anonymousUserId`. It is reused when the chat is reopened or the page is reloaded; starting a new conversation does not change it. Clearing browser data, using a different browser or private session, or changing the site origin (scheme, host, or port) can result in a different ID. Browser storage must be available.
+
+This ID is not authentication: users can change it, and it must not be used to protect private data or authorize access. Different people sharing the same browser profile and site origin share the ID. Use HTTPS for deployments and server-side authentication if verified identities are needed.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

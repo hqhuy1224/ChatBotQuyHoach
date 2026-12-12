@@ -9,6 +9,7 @@ import {
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { ChatService } from '../services/chat';
+import { AnonymousUserService } from '../services/anonymous-user';
 
 interface TinNhan {
   id: number;
@@ -43,14 +44,16 @@ export class ChatWindow {
   // Mã hội thoại Dify
   conversationId: string | undefined;
 
-  readonly userId = 'huy-001';
-
+  private readonly userId: string;
   private idTinNhan = 1;
 
   constructor(
     private chatService: ChatService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    anonymousUser: AnonymousUserService
+  ) {
+    this.userId = anonymousUser.getUserId();
+  }
 
   // Gửi tin nhắn
   guiTinNhan(): void {

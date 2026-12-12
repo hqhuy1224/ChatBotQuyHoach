@@ -20,13 +20,13 @@ app.UseDefaultFiles();
 app.MapStaticAssets();
 
 // Cấu hình Swagger
-if (app.Environment.IsDevelopment())
-{
+//if (app.Environment.IsDevelopment())
+//{
     app.UseSwagger();
     app.UseSwaggerUI();
 
     app.MapOpenApi();
-}
+//}
 
 app.UseHttpsRedirection();
 
